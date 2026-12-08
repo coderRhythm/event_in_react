@@ -1,129 +1,68 @@
-# 🚀 Realtime EventHub
+# EventHub
 
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/4b34f689-c21d-4917-b660-b08065f705b3" alt="Realtime EventHub Dashboard" width="700"/>
-  
-  <p><em>A next-generation college event management system with real-time capabilities</em></p>
-  
-  ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-  ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-  ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-  ![WebSockets](https://img.shields.io/badge/WebSockets-010101?style=for-the-badge&logo=socket.io&logoColor=white)
-  ![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=JSON%20web%20tokens&logoColor=white)
-</div>
+**A full-stack college event management project built with React, Express, and PostgreSQL.**
 
-## 📌 Overview
+[Portfolio case study](https://rhythm-sethiya-portfolio.vercel.app/#project-eventsync) · [Developer profile](https://github.com/coderRhythm)
 
-Realtime EventHub revolutionizes how colleges manage events by providing a comprehensive platform with instant updates, AI assistance, and robust security. Our solution streamlines the entire event lifecycle from creation to attendance, offering specialized interfaces for students, faculty, event managers, and administrators.
+![Original EventHub application screenshot](https://github.com/user-attachments/assets/4b34f689-c21d-4917-b660-b08065f705b3)
 
-## ✨ Key Features
+## Features
 
-### Real-Time Architecture
-- **Live Event Updates** - See new events and changes instantly without refreshing
-- **Dynamic Notifications** - Receive important alerts directly in your browser
-- **Live Attendance Tracking** - Monitor event participation in real-time
+- Separate React routes for students, faculty, event managers, and administrators.
+- Event creation, browsing, registration, faculty assignment, and status updates.
+- Login, Google OAuth, OTP-related flows, and role-based frontend routing.
+- AI chatbot exploration through Google Generative AI integration.
 
-### AI-Powered Assistance
-- **Intelligent Chatbot** - Get immediate answers about events, venues, and schedules
-- **Smart Recommendations** - Receive personalized event suggestions based on interests and past attendance
-- **Automated FAQ Handling** - Common questions resolved instantly without human intervention
+This is a development portfolio project. Original application screenshots are preserved below.
 
-### Comprehensive Security
-- **Multi-Layer Authentication** - JWT tokens, Passport.js integration, and Google OAuth
-- **Two-Factor Verification** - OTP-based security for sensitive operations
-- **Role-Based Access Control** - Granular permissions system for different user types
+## Stack
 
-### Powerful Administration
-- **Centralized Control Panel** - Complete oversight of all platform activities
-- **Approval Workflows** - Streamlined processes for event submissions and changes
-- **Analytics Dashboard** - Detailed insights into participation, popularity, and engagement
+| Layer | Implementation |
+| --- | --- |
+| Frontend | React 18, Vite, React Router, Tailwind CSS, Axios |
+| Backend | Node.js, Express, Passport, Socket.IO, Nodemailer |
+| Persistence | PostgreSQL with Sequelize models and migrations |
+| AI exploration | Google Generative AI SDK |
 
-### Communication Tools
-- **Automated Email System** - Triggered notifications for registrations, reminders, and updates
-- **Announcement Broadcasting** - Reach all attendees or specific groups instantly
-- **Feedback Collection** - Gather and analyze post-event responses efficiently
+## Repository structure
 
-## 🛠️ Technology Stack
+- **frontend/src/components/** — Role-based pages, forms, dashboards, and chatbot.
+- **frontend/src/App.jsx** — Frontend routes.
+- **backend1/server.js** — Express routes and server startup.
+- **backend1/models/** — Sequelize data models.
+- **backend1/migrations/** — Schema migration history.
+- **backend1/config/** — Local Sequelize connection configuration.
 
-### Frontend
-- **React.js** - Component-based UI development with hooks
-- **Redux** - State management across the application
-- **Socket.io Client** - Real-time communication implementation
-- **Material-UI** - Responsive design components
-- **React Router** - Navigation and routing
+## Local development
 
-### Backend
-- **Node.js** - JavaScript runtime environment
-- **Express** - Web application framework
-- **WebSockets** - Bidirectional real-time communication
-- **Sequelize ORM** - Database interactions with migrations
-- **Passport.js** - Authentication middleware
-- **JWT** - Secure information transmission
-- **Nodemailer** - Email service integration
+Use a maintained Node.js LTS release, npm, and a dedicated local PostgreSQL database.
 
-### Database
-- **PostgreSQL** - Relational database management
-- **Redis** - Caching and session management
+1. Clone this repository and enter its root directory.
+2. Install dependencies with <code>npm ci --prefix backend1</code> and <code>npm ci --prefix frontend</code>.
+3. Configure the local database used by <code>backend1/models/index.js</code> and the Sequelize configuration. Backend startup calls <code>sequelize.sync()</code>, so use only your intended local database.
+4. Configure development credentials through dotenv. Integrations reference **GMAIL_MAIL**, **GMAIL_PASS**, **GOOGLE_CLIENTID**, **GOOGLE_CLIENTSECRET**, **GMAIL_ADMIN**, **GMAIL_ADMINPASS**, and **CONFIG** (the Google Generative AI key). Keep credentials out of version control.
+5. From **backend1/**, start the API with <code>node server.js</code>.
+6. In another terminal, enter **frontend/** and run <code>npm run dev</code>.
 
-### DevOps & Tools
-- **Docker** - Containerization for consistent environments
-- **Git** - Version control and collaboration
-- **Jest** - Testing framework
-- **ESLint** - Code quality maintenance
+The default backend port is **5000**. Align frontend API URLs, CORS origins, OAuth callbacks, and port configuration; the source contains localhost integration URLs.
 
-## 👥 User Roles
+## Build and development notes
 
-### Student
-- Browse and register for events
-- Receive personalized recommendations
-- Set reminders and notifications
-- Submit feedback and ratings
+From **frontend/**, run <code>npm run build</code> or <code>npm run lint</code>.
 
-### Faculty
-- Create department-specific events
-- Monitor student participation
-- Generate attendance reports
-- Provide event approvals
+The repository has component import casing differences, including **Signup** versus the tracked **signup.jsx**. Align import casing before building on a case-sensitive filesystem. The backend currently has no npm start or automated test script.
 
-### Event Manager
-- Create and manage multiple events
-- Handle venue allocations and conflicts
-- Track registration metrics
-- Communicate with attendees
+## Original screenshots
 
-### Administrator
-- Oversee all system activities
-- Manage user accounts and permissions
-- Configure system-wide settings
-- Access comprehensive analytics
+<details>
+<summary>Chatbot and administration views</summary>
 
-## 🔮 Future Enhancements
+![Original chatbot screenshot](https://github.com/user-attachments/assets/4148cfd0-8f82-44bd-b36d-3c94b151d7ff)
 
-- **Mobile Application** - Native iOS and Android experiences
-- **Calendar Integration** - Sync with Google and Microsoft calendars
-- **Payment Processing** - For paid events and donations
-- **Advanced Analytics** - Predictive attendance and trend analysis
-- **External API** - For integration with other campus systems
+![Original dashboard screenshot](https://github.com/user-attachments/assets/f8cd5365-9f21-4f5d-83c4-a4545df39b44)
 
-## 📷 Gallery
+</details>
 
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/4148cfd0-8f82-44bd-b36d-3c94b151d7ff" alt="AI Chatbot Interface" width="400"/>
-  <img src="https://github.com/user-attachments/assets/f8cd5365-9f21-4f5d-83c4-a4545df39b44" alt="Admin Dashboard" width="400"/>
-</div>
+## Author
 
-
-
-## 🏆 Contributors
-
-- [Rhythm sethiya](https://github.com/coderRhythm)
-
-
-
----
-
-<div align="center">
-  <p>Made with ❤️ for better college event management</p>
-  
-  #RealTimeEventHub #EventManagement #ReactJS #NodeJS #PostgreSQL #WebSockets #AI #Chatbot #FullStackDevelopment #TechInnovation
-</div>
+[Rhythm Sethiya](https://github.com/coderRhythm) · [LinkedIn](https://www.linkedin.com/in/rhythm-sethiya-b2b559237/) · [Portfolio](https://rhythm-sethiya-portfolio.vercel.app/)
